@@ -1,0 +1,169 @@
+/*Fontes*/
+@import url('https://fonts.googleapis.com/css2?family=Alan+Sans:wght@300..900&family=Gabarito:wght@400..900&family=Inria+Serif:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=MedievalSharp&family=Metamorphous&family=Orbitron:wght@400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=SUSE+Mono:ital,wght@0,100..800;1,100..800&family=Sintony:wght@400;700&display=swap');
+/*Fontes*/
+@import url('header.css');
+@import url('home.css');
+@import url('menu.css');
+@import url('testimonials.css');
+@import url('footer.css');
+
+/*Criando Variáveis*/
+:root{
+    --color-primary-1: #fff9ea;
+    --color-primary-2: #ffe8b4;
+    --color-primary-3: #ffe100;
+    --color-primary-4: #f8d477;
+    --color-primary-5: #ffcb45;
+    --color-primary-6: #e9a209;
+
+    --color-neutral-0: #fff;
+    --color-neutral-1: #1d1d1d;
+}
+
+*{ /*utiliza '*' pra pegar em tudo a fonte*/
+    font-family: "Poppins", sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /*ajuda na responsividade*/
+}
+
+html{  /*Ajustes Finais*/
+    scroll-behavior: smooth; /*comportamento da scroll: suave*/
+}
+
+body{
+    background-color: var(--color-primary-1);
+}
+
+section{
+    padding: 28px 8%;
+}
+
+.btn-default{
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-primary-5);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-weight: 600;
+    box-shadow: 0px 0px 10px 2px rgba(0, 0, 0, 0.1);
+               /*eixo x  eixo y desfoque  cor: 000 com tranparência de 0.1*/
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-default:hover{ /*muda a cor do fundo ao passar botão em cima*/
+    background-color: var(--color-primary-4);
+}
+
+.social-media-buttons{  /*os botões de redes sociais*/
+    display: flex;
+    gap: 18px;
+}
+
+.social-media-buttons a{  /*os botões de redes sociais*/
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 40px;
+    background-color: var(--color-neutral-0);
+    font-size: 1.25rem;
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--color-neutral-1);
+    box-shadow: 0px 0px 12px 4px rgba(0, 0, 0, 0.1);
+    transition: box-shadow .3s ease;
+}
+
+.social-media-buttons a:hover{
+    box-shadow: 0px 0px 12px 8px rgba(0, 0, 0, 0.1);
+}
+
+#mobile-btn{
+    display: none; /*remove um elemento visual da página*/
+}                  /*Irá apareceer de novo no media quarie*/
+
+#mobile-menu{
+    display: none; /*remove um elemento visual da página*/
+}
+
+.section-title{
+    color: var(--color-primary-6);
+    font-size: 1.563rem;
+}
+
+.section-subtitle{
+    font-size: 2.1875rem;
+}
+
+@media screen and (max-width: 1170px){/*Quando a largura máx for igual a 1170px*/
+
+    #nav-list,
+    #navbar .btn-default{  /*E a nav-list vai sumir*/
+        display: none;
+    }
+
+    #mobile-btn{ /*os 3 tracinhos aparece*/
+        display: block;  /*faz o elemento aparecer*/
+        border: none;
+        background-color: transparent;
+        font-size: 1.5rem;
+        cursor: pointer;
+    }
+
+    #mobile-menu.active{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #mobile-menu .nav-list{
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin: 12px 0;
+    }
+
+    #mobile-menu .nav-item{
+        list-style: none;
+        text-align: center;
+    }
+
+
+}
+
+@media screen and (max-width: 1170px){
+
+    #home{
+        height: 100%;
+        padding-top: 0px;
+    }
+
+    #banner,
+    #banner img,
+    #home .shape{
+        display: none;
+    }
+
+    #home {
+    min-height: auto; /* remove a altura forçada */
+    flex-direction: column; 
+    padding: 40px 8%;  
+    }
+
+    #cta{
+        width: 100%;
+        text-align: center;
+        align-items: center;
+    }
+}
+
+@media screen and (max-width: 450px){
+
+    #phone-button button{
+        display: none;
+    }
+}
